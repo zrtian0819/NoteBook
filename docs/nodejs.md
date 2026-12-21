@@ -70,7 +70,7 @@ consol.log('name');
 
 此為兩種不同的模組系統，它們各有特點並且在 Node.js 中共存。以目前趨勢建議使用ES模組。
 
-==兩種模組的差別 參考文件== [🔗](https://hackmd.io/@SkT7-27LSWWQi5G2DJBLkw/ryQ1w-rBi)
+[兩種模組的差別 參考文件](https://hackmd.io/@SkT7-27LSWWQi5G2DJBLkw/ryQ1w-rBi)
 
 ## 檔案處理🚧
 

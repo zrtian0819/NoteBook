@@ -1,6 +1,7 @@
 # Vue.js🚧
 
-==vue官方文檔== [🔗](https://vuejs.org/) ==尚硅谷禹神新版Vue3== [🔗](https://www.youtube.com/watch?v=d5mrJfl6UWM&list=PLmOn9nNkQxJEnGM4Jf0liBcyedAtuQq-O)
+- [vue官方文檔](https://vuejs.org/)
+- [尚硅谷禹神新版Vue3](https://www.youtube.com/watch?v=d5mrJfl6UWM&list=PLmOn9nNkQxJEnGM4Jf0liBcyedAtuQq-O)
 
 ## 介紹
 
@@ -62,7 +63,7 @@ createApp(App).mount('#app')
 
 ### 將Vue子元件(components)引入App.vue
 
-==【极简Vue3】005 一个简单的效果== [🔗](https://youtu.be/UgT78vtiKUo?si=N0jfj-GTOTUHZ2aL)
+[【极简Vue3】005 一个简单的效果](https://youtu.be/UgT78vtiKUo?si=N0jfj-GTOTUHZ2aL)
 
 必須讓根元件認識子元件(以Person.vue為例)，必須在根元件(App.vue)的`<script></script>`內撰寫以下語法:
 
@@ -204,7 +205,7 @@ export default {
 
 ### ref( )
 
-[🔗](https://youtu.be/t5XjTkbiSYE?si=AxDZJQLSpQoIgGxG)
+[參考影片（YouTube）](https://youtu.be/t5XjTkbiSYE?si=AxDZJQLSpQoIgGxG)
 
 ref()是一個Vue3中可以定義基本類型的響應式數據的函數，其語法範例如下:
 
@@ -251,7 +252,7 @@ function changeCar( ){
 
 ### reactive( )
 
-[🔗](https://youtu.be/VdeQ0g0AV_g?si=EKb6xNIECkgVn5Pe)
+[參考影片（YouTube）](https://youtu.be/VdeQ0g0AV_g?si=EKb6xNIECkgVn5Pe)
 
 reactive()是一個Vue3中「只能」定義物件類型響應式數據的函數，其語法範例如下:
 
@@ -311,7 +312,7 @@ function changeCar( ){
 
 ## toRef 與 toRefs
 
-==【极简Vue3】015 toRefs与toRef== [🔗](https://youtu.be/a9QAmiVjlPI?si=553tkw7lrW341Yfx)
+[【极简Vue3】015 toRefs与toRef](https://youtu.be/a9QAmiVjlPI?si=553tkw7lrW341Yfx)
 
 toRef( )和toRefs( )是Vue3中的兩個特殊函數，都是把一個被定義的響應式物件解構放置於另外的變數，並且使其變數仍然維持響應式狀態。例如以下範例利用toRefs( )將person.name和person.age中的數據解構出來，並且用name和age變數放置解構出來的值，其中toRefs會將每個解構出來的值加上一層ref( )使其維持在響應是狀態，person.name與解構出來的name.value是連動的，person.age與解構出來的age.value也是連動的。
 
@@ -356,7 +357,7 @@ function changeName(){
 
 ## 計算屬性(computed)
 
-==【极简Vue3】016 computed计算属性== [🔗](https://youtu.be/9PhQoYMQjWw?si=-BUmF9vM1kC2Sf0I)
+[【极简Vue3】016 computed计算属性](https://youtu.be/9PhQoYMQjWw?si=-BUmF9vM1kC2Sf0I)
 
 計算屬性(computed properties)是一個強大的功能，它允許你聲明一個依賴於其他響應式數據屬性的屬性，並且這個屬性的值會根據其依賴的數據變化而自動更新。以下為計算屬性的特點及尚硅谷示例：
 
@@ -420,7 +421,7 @@ watch(監視的數據,回調函數)
 
 
 
-==【极简Vue3】017 watch监视 情况一== [🔗](https://youtu.be/c2ZaqEyLVZI?si=O599YaKmK-EZZ_cr)
+[【极简Vue3】017 watch监视 情况一](https://youtu.be/c2ZaqEyLVZI?si=O599YaKmK-EZZ_cr)
 
 監視ref()定義的【基本類型數據】:直接寫數據名即可，監視的是其Value值的改變。以下程式碼利用watch()能監視到sum當按下按鈕時發生的改變，並且回調函數可以接收到新數據(newValue)和舊數據(oldValue)；在此處監視的數據(此為sum)是不需要加上.value的，這一點須要注意不然功能會無法正常運作。
 
@@ -470,7 +471,7 @@ const stopWatch = watch(sum, (newValue,oldValue)=>{
 
 
 
-==【极简Vue3】018 watch监视 情况二== [🔗](https://youtu.be/slSOx0xI-CY?si=Nl_UU_lIsWhJhDOS)
+[【极简Vue3】018 watch监视 情况二](https://youtu.be/slSOx0xI-CY?si=Nl_UU_lIsWhJhDOS)
 
 監視ref()定義的【物件類型數據】:監視的是物件的地址值，簡單來說以下情況只會監視person這個物件是否整體都被改變，只有第三個按鈕才會起作用。
 
@@ -556,7 +557,7 @@ count.value++; // 此時會觸發 watchEffect，打印出 'The count is: 1'
 
 **另外一個範例**
 
-==【极简Vue3】022 watchEffect== [🔗](https://youtu.be/EZlN-rjN_Bo?si=i3KRtNZgVs044m_L)
+[【极简Vue3】022 watchEffect](https://youtu.be/EZlN-rjN_Bo?si=i3KRtNZgVs044m_L)
 
 ```html
 <!--(template)-->
@@ -814,7 +815,8 @@ defineProps({
 
 ## Pinia
 
-==Vuex== [🔗](https://vuex.vuejs.org/zh/#%E4%BB%80%E4%B9%88%E6%98%AF%E2%80%9C%E7%8A%B6%E6%80%81%E7%AE%A1%E7%90%86%E6%A8%A1%E5%BC%8F%E2%80%9D%EF%BC%9F) ==Pinia== [🔗](https://pinia.vuejs.org/zh/)
+- [Vuex](https://vuex.vuejs.org/zh/#%E4%BB%80%E4%B9%88%E6%98%AF%E2%80%9C%E7%8A%B6%E6%80%81%E7%AE%A1%E7%90%86%E6%A8%A1%E5%BC%8F%E2%80%9D%EF%BC%9F)
+- [Pinia](https://pinia.vuejs.org/zh/)
 
 Vue3中建議使用Pinia狀態管理。
 

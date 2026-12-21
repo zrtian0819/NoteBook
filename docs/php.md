@@ -1,6 +1,6 @@
 # PHP🚧
 
-==以下僅記錄重要知識點，其餘請查閱php文檔→== [🔗](https://php.golaravel.com/langref.html)
+[以下僅記錄重要知識點，其餘請查閱php文檔→](https://php.golaravel.com/langref.html)
 
 ## 介紹
 
@@ -35,7 +35,7 @@ echo '現在的日期和時間是：' . date('Y-m-d H:i:s') . '<br>';
 
 ## XAMPP
 
-[🔗](https://www.apachefriends.org/zh_tw/download.html)
+[XAMPP 下載頁面](https://www.apachefriends.org/zh_tw/download.html)
 
 XAMPP 是一個開源的跨平台網頁伺服器解決方案，主要用於在本地環境中測試和開發網站。XAMPP 的主要目的是提供一個易於安裝和配置的本地伺服器環境，使得開發人員能夠在不需要連接到遠端伺服器的情況下，進行網站和應用程式的測試和開發。它包含了多個組件，主要功能包括：
 

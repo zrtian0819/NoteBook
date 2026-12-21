@@ -1536,7 +1536,7 @@ console.log(`${year}/${month}/${date}(${weekday}) ${hrs}:${min}:${sec}`);
 
 JavaScript 的正規表達式（Regular Expressions, 簡稱 Regex）是一種強大且靈活的模式匹配工具，常用於字串的檢查、查找、替換等操作。正規表達式由模式和修飾符組成，透過這些模式可以用來對字串進行匹配。
 
-==正規表達式參考文件 | MDN== [🔗](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Regular_expressions)
+[正規表達式參考文件 | MDN](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Regular_expressions)
 
 **正規表達式的創建：**
 
@@ -1793,13 +1793,13 @@ console.log(now.get('year'));  // 獲取年份
 console.log(now.get('month')); // 獲取月份 (0 是一月)
 ```
 
-==Moment.js 官方文檔== [🔗](https://momentjs.com/)
+[Moment.js 官方文檔](https://momentjs.com/)
 
 ## 瀏覽器物件模型 BOM
 
 BOM(Browser Object Model)又稱作「瀏覽器物件模型」，是瀏覽器所有功能的核心，與網頁的內容無關。早期沒有規範時，各家瀏覽器廠商自行開發瀏覽器的功能，非常混亂。 直到最近幾年， W3C 把各家瀏覽器統一集合起來納入了 HTML5 的標準中。因為在DOM Level 1標準定制前，BOM已經存在了，所以也可以稱作Level 0 DOM。
 
-==Meduim | BOM和DOM筆記 →== [🔗](https://medium.com/%E5%BF%AB%E6%A8%82%E5%AD%B8%E7%A8%8B%E5%BC%8F/javascript%E5%85%A5%E9%96%80%E7%B3%BB%E5%88%97-%E4%BD%95%E8%AC%82bom%E5%92%8Cdom-b6eeab2ee5fd)
+[Meduim | BOM和DOM筆記 →](https://medium.com/%E5%BF%AB%E6%A8%82%E5%AD%B8%E7%A8%8B%E5%BC%8F/javascript%E5%85%A5%E9%96%80%E7%B3%BB%E5%88%97-%E4%BD%95%E8%AC%82bom%E5%92%8Cdom-b6eeab2ee5fd)
 
 
 
@@ -1821,7 +1821,7 @@ window.clearInterval(要暫停的函示)    //將setInterval所重複執行的�
 window.addEventListener( )    //將事件監聽附加到Window Object
 ```
 
-==MDN Window.Object 的 methods== [🔗](https://developer.mozilla.org/en-US/docs/Web/API/Window#instance_methods)
+[MDN Window.Object 的 methods](https://developer.mozilla.org/en-US/docs/Web/API/Window#instance_methods)
 
 
 
@@ -2361,22 +2361,23 @@ promiseObject
 
 ### 動畫函式庫
 
-==GSAP== [🔗](https://gsap.com/)
+[GSAP](https://gsap.com/)
 
 
 
 ### 圖表函式庫
 
-==Chart.js== [🔗](https://www.chartjs.org/) ==D3.js== [🔗](https://d3js.org/)
+- [Chart.js](https://www.chartjs.org/)
+- [D3.js](https://d3js.org/)
 
 
 
 ### 3D函式庫
 
-==Three.js== [🔗](https://threejs.org/)
+[Three.js](https://threejs.org/)
 
 
 
 ### 地圖函式庫
 
-==leaflet.js== [🔗](https://leafletjs.com/)
+[leaflet.js](https://leafletjs.com/)

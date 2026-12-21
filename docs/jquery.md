@@ -1,6 +1,6 @@
 # Jquery🚧
 
-==官方文檔== [🔗](https://jquery.com/)
+[官方文檔](https://jquery.com/)
 
 ## 介紹
 
@@ -34,7 +34,7 @@ jQuery 是一個快速、輕量且功能強大的 JavaScript 函式庫，主要�
 </html>
 ```
 
-==CDN.js== [🔗](https://cdnjs.com/libraries/jquery)
+[CDN.js](https://cdnjs.com/libraries/jquery)
 
 ## 選擇器 | selector
 

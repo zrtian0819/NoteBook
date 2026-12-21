@@ -25,15 +25,16 @@ export default defineConfig({
 	cleanUrls: true,
 
 	markdown: {
-		// 筆記裡不會直接貼網址（連結都用 🔗），關掉避免 index.html 之類的文字被誤判成連結
+		// 避免 index.html、README.md 之類的文字被自動誤判成連結
 		linkify: false,
-		externalLinkIcon: false,
 		container: { tipLabel: '提示' },
 		// ==文字== 會轉成 <mark>
 		config: (md) => md.use(mark),
 	},
 
 	themeConfig: {
+		// 外部連結後面加上 ↗ 小圖示，一眼看得出會跳到別的網站
+		externalLinkIcon: true,
 		sidebar: [
 			{
 				text: '目錄',

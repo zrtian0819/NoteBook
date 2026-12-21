@@ -27,11 +27,11 @@ selector {
 盡可能不要使用id選擇器去選取物件，因為其權重太高不容易被覆蓋，且因為id具有唯一性，CSS只能選取到一個物件，故並不方便使用。
 :::
 
-==MDN CSS 各種選擇器查詢== [🔗](https://developer.mozilla.org/zh-TW/docs/Glossary/CSS_Selector)
+[MDN CSS 各種選擇器查詢](https://developer.mozilla.org/zh-TW/docs/Glossary/CSS_Selector)
 
 
 
-==CSS Diner | 選擇器小遊戲== [🔗](https://flukeout.github.io/)
+[CSS Diner | 選擇器小遊戲](https://flukeout.github.io/)
 
 
 
@@ -168,7 +168,7 @@ border-image: [來源] [切片] / [寬度] / [填充] [平鋪模式];
 */
 ```
 
-[🔗](https://www.minwt.com/webdesign-dev/css/6143.html) ==參考網站: 梅問題 | border-image==
+[參考網站: 梅問題 | border-image](https://www.minwt.com/webdesign-dev/css/6143.html)
 
 ![border-image-1](/img/css/04_border-image-1.png)
 

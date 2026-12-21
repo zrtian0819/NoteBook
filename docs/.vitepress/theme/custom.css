@@ -1,0 +1,8 @@
+/* ==文字== 的標記：改用主題色的淡底，取代預設刺眼的螢光黃 */
+.vp-doc mark {
+	background-color: var(--vp-c-brand-soft);
+	color: var(--vp-c-text-1);
+	padding: 2px 8px;
+	border-radius: 6px;
+	font-weight: 600;
+}
