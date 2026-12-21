@@ -1,1 +1,4 @@
 use to type.html
+node_modules
+docs/.vitepress/cache
+docs/.vitepress/dist
