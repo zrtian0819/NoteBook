@@ -4,10 +4,10 @@ import { gruvboxDark, gruvboxLight } from './theme/gruvbox'
 
 // 章節順序即側邊欄順序；🚧 代表施工中
 const chapters = [
-	['HTML🦴', 'html'],
-	['CSS🎨', 'css'],
-	['JavaScript🧩', 'javascript'],
-	['TypeScript🥑', 'typescript'],
+	['HTML', 'html'],
+	['CSS', 'css'],
+	['JavaScript', 'javascript'],
+	['TypeScript', 'typescript'],
 	['Jquery🚧', 'jquery'],
 	['Version Control🚧', 'version-control'],
 	['Vue.js🚧', 'vue'],
