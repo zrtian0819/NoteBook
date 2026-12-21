@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import mark from 'markdown-it-mark'
+import { gruvboxDark, gruvboxLight } from './theme/gruvbox'
 
 // 章節順序即側邊欄順序；🚧 代表施工中
 const chapters = [
@@ -24,7 +25,22 @@ export default defineConfig({
 	base: '/NoteBook/',
 	cleanUrls: true,
 
+	head: [
+		['link', { rel: 'icon', href: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📙</text></svg>' }],
+		['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+		['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+		[
+			'link',
+			{
+				rel: 'stylesheet',
+				href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap',
+			},
+		],
+	],
+
 	markdown: {
+		// 程式碼高亮：gruvbox（淺色／深色各一套，定義在 theme/gruvbox.ts）
+		theme: { light: gruvboxLight as any, dark: gruvboxDark as any },
 		// 避免 index.html、README.md 之類的文字被自動誤判成連結
 		linkify: false,
 		container: { tipLabel: '提示' },

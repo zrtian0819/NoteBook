@@ -1,8 +1,286 @@
-/* ==文字== 的標記：改用主題色的淡底，取代預設刺眼的螢光黃 */
+/* ============================================================
+   配色：以 gruvbox 為基底的暖色系，淺色與深色各一套
+   ============================================================ */
+:root {
+	--vp-font-family-base: 'Noto Sans TC', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans TC', monospace;
+
+	--vp-c-bg: #fdfbf6;
+	--vp-c-bg-alt: #f6f1e5;
+	--vp-c-bg-elv: #ffffff;
+	--vp-c-bg-soft: #f3ede0;
+
+	--vp-c-text-1: #3c3836;
+	--vp-c-text-2: #665c54;
+	--vp-c-text-3: #7c6f64;
+
+	--vp-c-divider: #e8dfc9;
+	--vp-c-border: #ddd2b8;
+	--vp-c-gutter: #f0e9d8;
+
+	--vp-c-brand-1: #af3a03;
+	--vp-c-brand-2: #d65d0e;
+	--vp-c-brand-3: #af3a03;
+	--vp-c-brand-soft: rgba(214, 93, 14, 0.12);
+
+	--vp-button-brand-bg: #af3a03;
+	--vp-button-brand-hover-bg: #d65d0e;
+	--vp-button-brand-active-bg: #9d2f00;
+	--vp-button-brand-text: #fff;
+
+	--vp-code-block-bg: #fbf1c7; /* 與 gruvbox-light-medium 的背景一致 */
+	--vp-code-font-size: 0.875em;
+	--vp-code-line-height: 1.7;
+	--vp-code-bg: rgba(175, 58, 3, 0.08);
+	--vp-code-color: var(--vp-c-brand-1);
+
+	--vp-home-hero-name-color: transparent;
+	--vp-home-hero-name-background: linear-gradient(120deg, #af3a03 15%, #d79921);
+
+	--radius: 12px;
+	--shadow-sm: 0 1px 2px rgba(60, 56, 54, 0.06), 0 4px 16px rgba(60, 56, 54, 0.06);
+	--shadow-md: 0 2px 4px rgba(60, 56, 54, 0.06), 0 12px 32px rgba(60, 56, 54, 0.1);
+}
+
+.dark {
+	--vp-c-bg: #1d2021;
+	--vp-c-bg-alt: #181a1b;
+	--vp-c-bg-elv: #282828;
+	--vp-c-bg-soft: #282828;
+
+	--vp-c-text-1: #ebdbb2;
+	--vp-c-text-2: #bdae93;
+	--vp-c-text-3: #a89984;
+
+	--vp-c-divider: #32302f;
+	--vp-c-border: #3c3836;
+	--vp-c-gutter: #141617;
+
+	--vp-c-brand-1: #fabd2f;
+	--vp-c-brand-2: #fe8019;
+	--vp-c-brand-3: #d79921;
+	--vp-c-brand-soft: rgba(250, 189, 47, 0.14);
+
+	--vp-button-brand-bg: #fabd2f;
+	--vp-button-brand-hover-bg: #fe8019;
+	--vp-button-brand-active-bg: #d79921;
+	--vp-button-brand-text: #1d2021;
+
+	--vp-code-block-bg: #282828; /* 與 gruvbox-dark-medium 的背景一致 */
+	--vp-code-bg: rgba(250, 189, 47, 0.12);
+
+	--vp-home-hero-name-background: linear-gradient(120deg, #fabd2f 15%, #fe8019);
+
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+	--shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+::selection {
+	background: var(--vp-c-brand-soft);
+}
+
+/* ============================================================
+   內文排版：中文需要較寬鬆的行距與字距
+   ============================================================ */
+.VPDoc.has-aside .content-container {
+	max-width: 780px;
+}
+
+.vp-doc {
+	letter-spacing: 0.02em;
+}
+
+.vp-doc p,
+.vp-doc li {
+	line-height: 1.9;
+}
+
+.vp-doc h1 {
+	font-size: 2.25rem;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+}
+
+.vp-doc h2 {
+	font-weight: 700;
+	margin-top: 3.25rem;
+	letter-spacing: 0;
+}
+
+.vp-doc h3 {
+	font-weight: 650;
+	margin-top: 2rem;
+}
+
+.vp-doc strong {
+	font-weight: 700;
+}
+
+.vp-doc a {
+	font-weight: 500;
+	text-underline-offset: 4px;
+	text-decoration-thickness: 1px;
+}
+
+/* ==文字== 標記：做成標籤膠囊 */
 .vp-doc mark {
 	background-color: var(--vp-c-brand-soft);
-	color: var(--vp-c-text-1);
-	padding: 2px 8px;
-	border-radius: 6px;
+	color: var(--vp-c-brand-1);
+	padding: 2px 10px;
+	border-radius: 999px;
 	font-weight: 600;
+	font-size: 0.92em;
+}
+
+/* 行內程式碼 */
+.vp-doc :not(pre, h1, h2, h3, h4, h5, h6) > code {
+	border-radius: 6px;
+	padding: 0.15em 0.4em;
+	font-weight: 500;
+}
+
+/* ============================================================
+   區塊元件
+   ============================================================ */
+.vp-doc img {
+	border-radius: var(--radius);
+	border: 1px solid var(--vp-c-divider);
+	box-shadow: var(--shadow-sm);
+	margin: 1.25rem 0;
+}
+
+.vp-doc div[class*='language-'] {
+	border: 1px solid var(--vp-c-divider);
+	margin: 1.25rem 0;
+}
+
+@media (min-width: 640px) {
+	.vp-doc div[class*='language-'] {
+		border-radius: var(--radius);
+		box-shadow: var(--shadow-sm);
+	}
+}
+
+.vp-doc [class*='language-'] > span.lang {
+	font-family: var(--vp-font-family-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.04em;
+	color: var(--vp-c-text-3);
+}
+
+.vp-doc .custom-block {
+	border-radius: var(--radius);
+	padding: 14px 18px;
+}
+
+.vp-doc ul,
+.vp-doc ol {
+	margin: 12px 0;
+}
+
+.vp-doc li + li {
+	margin-top: 0.25rem;
+}
+
+/* ============================================================
+   側邊欄與導覽
+   ============================================================ */
+.VPSidebarItem.level-0 > .item .text {
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: var(--vp-c-text-3);
+}
+
+.VPSidebarItem.level-1 > .item {
+	border-radius: 8px;
+	padding: 0 10px;
+	transition: background-color 0.2s;
+}
+
+.VPSidebarItem.level-1 > .item .text {
+	font-size: 0.93rem;
+	line-height: 2.2;
+}
+
+.VPSidebarItem.level-1 > .item:hover {
+	background-color: var(--vp-c-bg-soft);
+}
+
+.VPSidebarItem.level-1.is-active > .item {
+	background-color: var(--vp-c-brand-soft);
+}
+
+.VPSidebarItem.level-1.is-active > .item .text {
+	font-weight: 600;
+}
+
+.VPSidebarItem .indicator {
+	display: none;
+}
+
+.VPDocAsideOutline .outline-title {
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   首頁
+   ============================================================ */
+.VPHome {
+	background: radial-gradient(60rem 28rem at 50% -8%, var(--vp-c-brand-soft), transparent 70%);
+}
+
+/* 漸層文字用 background-clip，行高太小會把 g、y 的尾巴切掉 */
+.VPHero .name,
+.VPHero .text {
+	line-height: 1.35;
+	padding-bottom: 0.06em;
+}
+
+.VPHero .text {
+	font-weight: 700;
+}
+
+.VPHero .tagline {
+	line-height: 1.8;
+	letter-spacing: 0.03em;
+}
+
+.VPFeature {
+	border-radius: 16px;
+	border: 1px solid var(--vp-c-divider);
+	background-color: var(--vp-c-bg-elv);
+	box-shadow: var(--shadow-sm);
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.VPFeature:hover {
+	transform: translateY(-3px);
+	box-shadow: var(--shadow-md);
+	border-color: var(--vp-c-brand-2);
+}
+
+.VPFeature .icon {
+	background-color: var(--vp-c-brand-soft);
+	font-size: 22px;
+}
+
+.VPFeature .title {
+	font-weight: 700;
+}
+
+.VPFeature .details {
+	line-height: 1.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.VPFeature,
+	.VPSidebarItem.level-1 > .item {
+		transition: none;
+	}
+	.VPFeature:hover {
+		transform: none;
+	}
 }
