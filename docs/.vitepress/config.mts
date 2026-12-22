@@ -52,8 +52,13 @@ export default defineConfig({
 		// 外部連結後面加上 ↗ 小圖示，一眼看得出會跳到別的網站
 		externalLinkIcon: true,
 		sidebar: [
+			// 觀念類的文章放在最前面；之後新增的頁面（CORS、快取、Cookie 與 Session...）加進 items 即可
 			{
-				text: '目錄',
+				text: 'Web 基礎',
+				items: [{ text: '網路、HTTP 與瀏覽器', link: '/web-basics/internet-http-browser' }],
+			},
+			{
+				text: '語言與框架',
 				items: chapters.map(([text, slug]) => ({ text, link: `/${slug}` })),
 			},
 		],
