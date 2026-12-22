@@ -2335,8 +2335,8 @@ promiseObject
     .then( (data) => {
         console.log(data);
     })
-    .catch(e)=>{
-        console.log(fetchPromise);   //顯示status:rejected
+    .catch((e) => {
+        console.log(promiseObject);   //顯示status:rejected
         console.log(e);   //顯示錯誤訊息
     });
 ```
@@ -2345,7 +2345,178 @@ promiseObject
 
 當我們的操作由多個異步函數組成時，我們需要用到promise chaining，讓我們在開始下一個函數之前完成前一個函數。這種情況下，每個Promise都互相依賴。有時，我們需要所有Promise都被fulfilled，但它們並不相互依賴。在這種情況下，將它們全部一起啟動，然後在它們全部fulfilled時收到通知會更有效。JavaScript當中，提供了Promise.all()這個static method，它接受一個promisearray並返回一個promise。
 
-\[279. 網頁全端開發課程..🚧\]
+```js
+let p1 = fetch(URL1).then((res) => res.json());
+let p2 = fetch(URL2).then((res) => res.json());
+
+// 兩個請求同時發出，等「全部」完成才會進到 then
+Promise.all([p1, p2])
+    .then(([data1, data2]) => {    // 結果的順序和陣列的順序相同
+        console.log(data1, data2);
+    })
+    .catch((e) => {                // 只要有一個失敗，就會直接進到 catch
+        console.log(e);
+    });
+```
+
+除了 `Promise.all()`，還有幾個常用的組合方式：
+
+| 方法 | 何時完成 | 適合的情境 |
+| --- | --- | --- |
+| `Promise.all()` | 全部成功才成功；只要一個失敗就失敗 | 多個請求缺一不可，例如同時載入使用者與訂單 |
+| `Promise.allSettled()` | 全部都結束（不論成功失敗）才完成，並回傳每一個的結果 | 想知道每個請求各自的下場，失敗的不影響其他 |
+| `Promise.race()` | 第一個結束（成功或失敗）就完成 | 搭配計時器實作請求逾時 |
+| `Promise.any()` | 第一個「成功」的就完成 | 同一份資料有多個來源，誰先到就用誰 |
+
+## async / await
+
+`.then()` 串得越長，程式碼就越像一條斜斜往右的階梯，錯誤處理也散在各處。**async / await** 是 Promise 的語法糖（syntactic sugar）：底層仍然是 Promise，只是讓非同步的程式碼讀起來像是一行接著一行的同步程式碼。
+
+### 基本用法
+
+同樣是「取得資料並顯示」，兩種寫法的比較：
+
+```js
+// Promise 鏈的寫法
+function getUser() {
+    return fetch(URL)
+        .then((response) => response.json())
+        .then((data) => {
+            console.log(data);
+        });
+}
+
+// async / await 的寫法
+async function getUser() {
+    const response = await fetch(URL);    // 等 fetch 完成，直接拿到結果
+    const data = await response.json();   // 等 json() 完成
+    console.log(data);
+}
+```
+
+使用上有三條規則：
+
+- **async**：寫在函式前面，這個函式就**一定會回傳 Promise**。例如 `return 5` 會被包成「resolve 為 5 的 Promise」。
+- **await**：寫在 Promise 前面，會等它變成 fulfilled，並把結果值直接交給你；如果變成 rejected，則會**拋出例外**（所以可以用 `try...catch` 接）。
+- **await 只能用在 async 函式裡面**。在一般函式內使用會報語法錯誤。
+
+箭頭函式與物件方法也可以加上 `async`：
+
+```js
+const getUser = async () => { /* ... */ };
+
+const api = {
+    async getUser() { /* ... */ },
+};
+```
+
+### await 只暫停函式本身
+
+`await` 暫停的只有「這個 async 函式」，並不會卡住整個頁面或後面的程式。函式在等待的期間，JavaScript 會先去執行其他的程式碼，等 Promise 完成後再回來繼續。
+
+```js
+async function run() {
+    console.log('1 run 開始');
+    await new Promise((resolve) => setTimeout(resolve, 1000));   // 等 1 秒
+    console.log('3 一秒後，run 繼續執行');
+}
+
+run();
+console.log('2 run() 之後的程式碼，不會被卡住');
+
+//程式碼結果如下
+//1 run 開始
+//2 run() 之後的程式碼，不會被卡住
+//3 一秒後，run 繼續執行
+```
+
+::: tip 為什麼 run() 之後的程式會先執行？
+因為 `run()` 本身回傳的是 Promise。呼叫它之後，函式內遇到 `await` 就先讓出執行權，外面的 `console.log('2…')` 因此先跑。這也解釋了為什麼 async 函式的結果必須用 `.then()` 或在另一個 async 函式內 `await` 才拿得到。
+:::
+
+### 錯誤處理 try...catch
+
+`await` 的 Promise 一旦失敗就會拋出例外，所以可以用熟悉的 `try...catch...finally` 統一處理，不必再接 `.catch()`：
+
+```js
+async function getUser(id) {
+    try {
+        const response = await fetch(`https://api.example.com/users/${id}`);
+
+        if (!response.ok) {                          // 404、500 等狀態碼要自己檢查
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error('取得失敗：', error);
+    } finally {
+        console.log('不論成功或失敗都會執行');         // 例如關閉「載入中」動畫
+    }
+}
+```
+
+::: warning fetch 不會因為 404 或 500 而失敗
+`fetch` 只有在「網路中斷、網址無法連線」這類情況才會 rejected；伺服器回傳 404、500 時，Promise 仍然是 fulfilled，只是 `response.ok` 為 `false`。所以一定要自己檢查 `response.ok` 或 `response.status`，詳見 [HTTP 狀態碼](/web-basics/internet-http-browser#常見的-http-status-codes)。
+:::
+
+### 循序與並行
+
+連續寫多個 `await`，它們會**一個接一個**執行；如果這些請求彼此沒有依賴，就浪費了時間。這時要把它們一起發出，再用 `Promise.all()` 一起等：
+
+```js
+// 循序：總時間 = 兩個請求的時間相加
+const user = await getUser();
+const posts = await getPosts();
+
+// 並行：同時發出，總時間 = 最慢的那一個
+const [user2, posts2] = await Promise.all([getUser(), getPosts()]);
+```
+
+判斷的原則很單純：**後一個請求需要用到前一個的結果，就循序；彼此不相干，就並行。**
+
+### 常見陷阱
+
+**1. 忘記寫 await**
+
+忘了 `await`，拿到的會是 Promise 物件，而不是你要的資料：
+
+```js
+async function demo() {
+    const response = await fetch(URL);
+    const data = response.json();    // ❌ 少了 await，data 是 Promise
+    console.log(data);               // Promise { <pending> }
+}
+```
+
+**2. 在 forEach 裡面使用 await**
+
+`forEach` 不會等待 callback 裡的 Promise，所以迴圈外面的程式會先往下跑：
+
+```js
+// ❌ forEach 不會等待
+ids.forEach(async (id) => {
+    await getUser(id);
+});
+
+// ✅ 一個接一個（循序）：使用 for...of
+for (const id of ids) {
+    await getUser(id);
+}
+
+// ✅ 同時發出（並行）：map 產生 Promise 陣列，再用 Promise.all 等
+await Promise.all(ids.map((id) => getUser(id)));
+```
+
+**3. 頂層 await**
+
+在一般的 `<script>` 裡不能直接在最外層寫 `await`；但在 ES 模組（`<script type="module">` 或 `.mjs`）中可以：
+
+```js
+// 在 ES 模組的最外層
+const response = await fetch(URL);
+const data = await response.json();
+```
 
 
 

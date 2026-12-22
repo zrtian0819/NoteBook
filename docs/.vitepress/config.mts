@@ -16,13 +16,13 @@ const groups: { text: string; chapters: [string, string][] }[] = [
 	{
 		text: '進階概念',
 		chapters: [
-			['Restful API🚧', 'restful-api'],
+			['Restful API', 'restful-api'],
 			['TypeScript', 'typescript'],
 		],
 	},
 	{
 		text: '版本控制',
-		chapters: [['Git🚧', 'git']],
+		chapters: [['Git', 'git']],
 	},
 	{
 		text: '前端框架',
@@ -40,8 +40,11 @@ const groups: { text: string; chapters: [string, string][] }[] = [
 		chapters: [
 			['Node.js🚧', 'nodejs'],
 			['PHP🚧', 'php'],
-			['SQL🚧', 'sql'],
 		],
+	},
+	{
+		text: '資料庫',
+		chapters: [['SQL', 'sql']],
 	},
 ]
 
