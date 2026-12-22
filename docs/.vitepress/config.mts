@@ -2,19 +2,47 @@ import { defineConfig } from 'vitepress'
 import mark from 'markdown-it-mark'
 import { gruvboxDark, gruvboxLight } from './theme/gruvbox'
 
-// 章節順序即側邊欄順序；🚧 代表施工中
-const chapters = [
-	['HTML', 'html'],
-	['CSS', 'css'],
-	['JavaScript', 'javascript'],
-	['TypeScript', 'typescript'],
-	['Jquery🚧', 'jquery'],
-	['Version Control🚧', 'version-control'],
-	['Vue.js🚧', 'vue'],
-	['React.js🚧', 'react'],
-	['PHP🚧', 'php'],
-	['Node.js🚧', 'nodejs'],
-	['Restful API🚧', 'restful-api'],
+// 側邊欄群組：群組與章節的順序即側邊欄順序；🚧 代表施工中
+// 章節格式為 [顯示名稱, 檔名（docs 底下，不含 .md）]
+const groups: { text: string; chapters: [string, string][] }[] = [
+	{
+		text: '前端基礎語言',
+		chapters: [
+			['HTML', 'html'],
+			['CSS', 'css'],
+			['JavaScript', 'javascript'],
+		],
+	},
+	{
+		text: '進階概念',
+		chapters: [
+			['Restful API🚧', 'restful-api'],
+			['TypeScript', 'typescript'],
+		],
+	},
+	{
+		text: '版本控制',
+		chapters: [['Git🚧', 'git']],
+	},
+	{
+		text: '前端框架',
+		chapters: [
+			['Vue.js🚧', 'vue'],
+			['React.js🚧', 'react'],
+		],
+	},
+	{
+		text: '前端工具庫',
+		chapters: [['Jquery🚧', 'jquery']],
+	},
+	{
+		text: '後端語言',
+		chapters: [
+			['Node.js🚧', 'nodejs'],
+			['PHP🚧', 'php'],
+			['SQL🚧', 'sql'],
+		],
+	},
 ]
 
 export default defineConfig({
@@ -57,10 +85,10 @@ export default defineConfig({
 				text: 'Web 基礎',
 				items: [{ text: '網路、HTTP 與瀏覽器', link: '/web-basics/internet-http-browser' }],
 			},
-			{
-				text: '語言與框架',
-				items: chapters.map(([text, slug]) => ({ text, link: `/${slug}` })),
-			},
+			...groups.map((group) => ({
+				text: group.text,
+				items: group.chapters.map(([text, slug]) => ({ text, link: `/${slug}` })),
+			})),
 		],
 		outline: { level: [2, 3], label: '本頁目錄' },
 		docFooter: { prev: '上一篇', next: '下一篇' },
