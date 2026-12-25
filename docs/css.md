@@ -2,6 +2,8 @@
 
 CSS（階層式樣式表） 是一種用來設定網頁的樣式及佈局的語言。它能讓你在 HTML 文件中的元素上套用不同的頁面樣式，例如改變字體、顏色、尺寸、擺放位置、拆分為多欄，或是添加動畫效果和其他裝飾的特性。CSS 既非標準程式語言，也不是標記語言，而是一種風格頁面語言。透過 CSS，你可以為網頁元素指定不同的外觀和排版，使網頁更具吸引力且易於閱讀。
 
+近年（2024–2025）CSS 的發展重點是「減少對預處理器的依賴」與「更精確的佈局控制」，例如原生嵌套、`:has()`、容器查詢與 `@layer`，分別整理在下面的相關章節。
+
 ## 如何引入 CSS?
 
 有三種方式可以把 CSS 套用到 HTML 上：
@@ -85,6 +87,26 @@ h1, h2, h3 { font-weight: 700; }
 .menu > li { display: inline-block; }
 ```
 
+### 原生嵌套 Native Nesting
+
+不需要 Sass 等預處理器，CSS 本身就能把規則寫成巢狀結構，`&` 代表外層的選擇器：
+
+```css
+.card {
+  background: white;
+  padding: 20px;
+
+  & .title {          /* 等同 .card .title */
+    font-size: 1.5rem;
+    color: blue;
+  }
+
+  &:hover {           /* 等同 .card:hover */
+    border: 1px solid #ccc;
+  }
+}
+```
+
 ### 屬性選擇器
 
 依照元素的屬性或屬性值來選取：
@@ -110,6 +132,8 @@ h1, h2, h3 { font-weight: 700; }
 | `:nth-child(2)` | 第 2 個子元素；`:nth-child(odd)`、`:nth-child(even)` 可選奇數、偶數 |
 | `:not(.active)` | 不是 `.active` 的元素 |
 | `:checked` / `:disabled` | 被勾選的／被停用的表單元素 |
+| `:invalid` | 輸入值不符合規則的表單元素 |
+| `:has(img)` | 內部含有 `img` 的元素，見下方 `:has()` 說明 |
 
 ```css
 li:nth-child(even) { background: #f5f5f5; }   /* 斑馬紋 */
@@ -131,6 +155,22 @@ a:active{ color:yellow; }  /*定義選取的超連結樣式*/
 四個選擇器的權重相同，後面的會蓋掉前面的。順序記成 **L**o**V**e **HA**te（link、visited、hover、active），否則 `:hover` 可能會被後面的 `:visited` 蓋掉。
 :::
 
+### :has() 父層選擇器
+
+`:has()` 可以依「子元素」的內容或狀態來改變「父元素」的樣式，以前只能靠 JavaScript 達成，因此常被稱為 CSS 的「聖杯」。
+
+```css
+/* 卡片內含有圖片時，拿掉卡片的內距 */
+.card:has(img) {
+  padding: 0;
+}
+
+/* 表單內有欄位無效時，讓表單外框變紅 */
+form:has(input:invalid) {
+  border: 2px solid red;
+}
+```
+
 ### 偽元素 pseudo-element
 
 偽元素用雙冒號 `::` 開頭，用來選取元素的「某一部分」，或在元素前後**插入**內容：
@@ -148,6 +188,31 @@ a:active{ color:yellow; }  /*定義選取的超連結樣式*/
   color: red;
 }
 ```
+
+### attr() 讀取 HTML 屬性
+
+`attr()` 可以取出元素上的屬性值，最常搭配 `::before` / `::after` 的 `content` 使用。
+
+```html
+<span class='tag' data-label='新品' data-color='tomato'>
+  商品
+</span>
+
+<style>
+  .tag::after {
+    /* 顯示「新品」 */
+    content: attr(data-label);
+
+    /* 第一行是備用值，支援的瀏覽器用第二行 */
+    color: gray;
+    color: attr(data-color type(<color>), gray);
+  }
+</style>
+```
+
+::: warning 瀏覽器支援
+`content` 裡的 `attr()` 各瀏覽器都支援；用在顏色等其他屬性是新功能，部分瀏覽器（例如 Safari）尚未支援。
+:::
 
 ### 優先順序（權重）
 
@@ -172,6 +237,39 @@ p.note { color: green; }      /* 權重 11，勝出 */
 `color: red !important;` 可以強制蓋過其他規則，但會讓之後的樣式很難覆蓋，維護起來很痛苦。真的需要蓋掉樣式時，優先考慮調整選擇器。
 :::
 
+### 級聯層 @layer
+
+用來解決權重（Specificity）越疊越高的「權重地獄」。先宣告層級順序，**越後面的層越優先**；不同層之間只看層級順序，不比權重。
+
+```css
+/* 優先順序：base < components < utilities */
+@layer base, components, utilities;
+
+@layer components {
+  .btn { background: blue; }   /* 優先順序低於 utilities */
+}
+
+@layer utilities {
+  .p-2 { padding: 8px; }
+}
+```
+
+想讓自己的樣式蓋過 UI 框架（如 Bootstrap），可以把框架放進較低的層：
+
+```css
+@layer framework, custom;
+@import url('bootstrap.min.css') layer(framework);
+
+@layer custom {
+  .btn { border-radius: 0; }
+}
+```
+
+::: warning 兩個例外
+- 沒有放進任何層的樣式，優先於所有層。
+- `!important` 的順序相反：越前面的層越優先。Bootstrap 的工具類別就帶有 `!important`。
+:::
+
 ### 學習資源
 
 - [MDN CSS 各種選擇器查詢](https://developer.mozilla.org/zh-TW/docs/Glossary/CSS_Selector)
@@ -188,6 +286,10 @@ p.note { color: green; }      /* 權重 11，勝出 */
 | `em` | 相對於**自己**的字體大小（用在 font-size 時相對於父層） |
 | `rem` | 相對於**根元素**（`html`）的字體大小，不會層層疊加，最常用 |
 | `vw` / `vh` | 視窗寬度／高度的 1%，例如 `100vh` 是整個視窗高度 |
+| `lh` | 相對於**當前元素**的 `line-height` |
+| `rlh` | 相對於**根元素**的 `line-height` |
+
+`lh`、`rlh` 很適合用來設計垂直節奏（Vertical Rhythm），例如讓段落間距剛好等於一行高：`p { margin-block: 1lh; }`。
 
 ::: tip 字體大小用 rem
 瀏覽器預設 `1rem` 是 16px。字體與間距用 `rem`，使用者在瀏覽器調整字體大小時，版面才會跟著縮放。
@@ -201,6 +303,30 @@ color: #ff6600;                /* 十六進位（HEX），#rgb 也可縮寫，�
 color: rgb(255, 102, 0);       /* 紅綠藍，各 0~255 */
 color: rgb(255 102 0 / 50%);   /* 加上 / 透明度；舊寫法為 rgba(255, 102, 0, 0.5) */
 color: hsl(24, 100%, 50%);     /* 色相 0~360、飽和度、亮度，調整明暗最直覺 */
+color: oklch(60% 0.15 250);    /* 亮度、彩度、色相 */
+```
+
+`oklch()` 是目前推薦的顏色格式：比 `rgb`、`hsl` 更符合人類的視覺感受，也支援更廣的色域（P3）。
+
+```css
+.button {
+  /* oklch(亮度 彩度 色相) */
+  background-color: oklch(60% 0.15 250);
+}
+```
+
+`color-mix()` 可以依比例混合兩種顏色：混白色就是調亮、混黑色就是調暗，不需要 Sass 的 `lighten()`、`darken()`。使用 `oklch()` 時，直接調整第一個值（亮度）也能精確控制明暗。
+
+```css
+/* 30% 藍 + 70% 白 */
+.box {
+  background: color-mix(in srgb, blue 30%, white);
+}
+
+/* 混入 15% 黑色，調暗 */
+.button:hover {
+  background: color-mix(in srgb, blue, black 15%);
+}
 ```
 
 ## 盒模型
@@ -310,6 +436,8 @@ body {
 | `fixed` | 以**瀏覽器視窗**為基準，捲動頁面時位置不變（如固定導覽列） |
 | `sticky` | 平常跟著捲動，捲到設定的位置後「黏住」 |
 
+想讓元素貼著「任意一個元素」定位（不限祖先），見下方 [錨點定位](#錨點定位-anchor-positioning)。
+
 ```css
 /* 在卡片右上角放一個徽章：父層 relative，子層 absolute */
 .card { position: relative; }
@@ -339,6 +467,93 @@ body {
 | `hidden` | 超出的部分隱藏 |
 | `scroll` | 一律出現捲軸 |
 | `auto` | 內容超出時才出現捲軸 |
+
+## 錨點定位 Anchor Positioning
+
+CSS Anchor Positioning 讓 `absolute` 或 `fixed` 定位的元素，精確地貼附到頁面上的另一個元素。以前要靠 JavaScript 的 `getBoundingClientRect()`，或 Popper.js、Floating UI 這類套件才做得到。
+
+| 角色 | 說明 |
+| --- | --- |
+| Anchor Element（目標元素） | 作為基準的元素 |
+| Anchored Element（定位元素） | 貼附在基準旁的元素，通常是 Tooltip、Popover |
+
+### 基本用法
+
+先用 `anchor-name` 幫目標元素命名（和 CSS 變數一樣以 `--` 開頭），定位元素再用 `position-anchor` 指定要參考哪一個。
+
+```html
+<button class='anchor-btn'>我的按鈕</button>
+<div class='tooltip'>我是工具提示</div>
+
+<style>
+  .anchor-btn {
+    anchor-name: --btn;       /* 第一步：命名 */
+    margin: 100px;
+  }
+
+  .tooltip {
+    position: fixed;          /* 或 absolute */
+    position-anchor: --btn;   /* 第二步：連結 */
+
+    /* 定位在按鈕下方中央 */
+    top: anchor(bottom);
+    left: anchor(center);
+    transform: translateX(-50%);
+
+    background: #333;
+    color: white;
+    padding: 8px;
+    border-radius: 4px;
+  }
+</style>
+```
+
+### anchor() 與 anchor-size()
+
+`anchor()` 用在 `top`、`bottom`、`left`、`right`、`inset` 等定位屬性，取得目標元素的位置；`anchor-size()` 用來讓寬高和目標元素一致。
+
+| 寫法 | 說明 |
+| --- | --- |
+| `anchor(top)` | 目標的上邊 |
+| `anchor(right)` | 目標的右邊 |
+| `anchor(50%)` | 目標的百分比位置 |
+| `width: anchor-size(width)` | 寬度與目標相同 |
+
+### position-area 九宮格定位
+
+以目標元素為中心，把周圍切成 3×3 的九宮格，直接指定定位元素要放在哪幾格。下圖的「1st choice」放在上方那一列，橫跨左欄與中欄：
+
+![anchor-position-area-1](/img/css/08_anchor-position-area-1.png)
+
+```css
+.tooltip {
+  position: absolute;
+  position-anchor: --btn;
+  position-area: top span-left;   /* 圖中 1st choice 的位置 */
+}
+```
+
+其他例子：`bottom`（正下方）、`bottom span-right`（下方，橫跨中欄與右欄）、`top span-all`（上方整列）。
+
+### 空間不足時自動換位
+
+當空間放不下定位元素時，可以用 `position-try-fallbacks` 設定備用位置，例如原本從下方彈出，改成從上方彈出。
+
+```css
+.tooltip {
+  /* flip-block：上下翻轉；flip-inline：左右翻轉 */
+  position-try-fallbacks: flip-block, flip-inline;
+}
+```
+
+### 開發建議
+
+- 搭配 HTML 的 `popover` 屬性使用，元素會進入 Top Layer，不必自己處理 `z-index`。
+- Chrome DevTools 的 Elements 面板可以查看元素連到哪個 anchor，方便除錯。
+
+::: warning 瀏覽器支援
+Chrome／Edge 125+、Safari 26+、Firefox 147+ 支援。要相容舊版瀏覽器時，可搭配 [CSS Anchor Positioning Polyfill](https://github.com/oddbird/css-anchor-positioning)。
+:::
 
 ## Flexbox 彈性排版
 
@@ -434,6 +649,24 @@ Grid 是「二維」排版，同時控制橫向與直向，適合整個頁面的
 - `prefers-color-scheme: dark`：使用者系統設為深色模式時套用。
 :::
 
+### 容器查詢 @container
+
+媒體查詢 `@media` 看的是**螢幕**寬度，容器查詢 `@container` 看的是**父容器**寬度。同一個元件放在寬的主內容區或窄的側邊欄，都能依所在位置調整版面，對 React、Vue 的元件化開發很重要。
+
+```css
+/* 先把父層宣告為容器 */
+.container {
+  container-type: inline-size;   /* 依寬度查詢 */
+  container-name: sidebar;       /* 容器名稱 */
+}
+
+@container sidebar (min-width: 400px) {
+  .card {
+    display: flex;   /* 容器夠寬時，卡片改為橫向排列 */
+  }
+}
+```
+
 ## CSS 變數
 
 用 `--` 開頭自訂變數，再以 `var()` 取用。把顏色、間距這類會重複使用的值集中管理，要換主題時只需改一個地方。
@@ -453,6 +686,112 @@ Grid 是「二維」排版，同時控制橫向與直向，適合整個頁面的
 /* 變數也能在區塊內覆寫，只影響該區塊 */
 .dark-section {
   --main-color: #fabd2f;
+}
+```
+
+## 數學函數
+
+CSS 函數讓屬性值不再只是固定的數字，而是可以「運算」的動態規則。常見場景：
+
+| 場景 | 建議 |
+| --- | --- |
+| 版面扣掉固定的邊距 | `calc()` |
+| 限制圖片或容器的最大寬度 | `min(100%, 800px)` |
+| 字體隨螢幕縮放又不破版 | `clamp()` |
+| 幾何、路徑類的動畫 | `sin()`、`cos()` |
+
+### calc() 基礎運算
+
+在屬性值中做加、減、乘、除，最大的優點是可以**混用不同單位**。
+
+```css
+.sidebar {
+  width: calc(100% - 50px);   /* 100% 扣掉固定的 50px */
+}
+
+.container {
+  padding: calc(1rem + 2vw);  /* 內距隨視窗寬度增加 */
+}
+```
+
+::: warning 加減號前後要空格
+`+` 和 `-` 前後一定要留空格，`calc(100%-50px)` 是無效的寫法。
+:::
+
+### min()、max()、clamp()
+
+現代響應式佈局的核心，依目前的尺寸自動挑出適合的值：
+
+| 函數 | 取值 | 常見用途 |
+| --- | --- | --- |
+| `min(a, b, ...)` | 最**小**的值 | 設上限，如最大寬度 |
+| `max(a, b, ...)` | 最**大**的值 | 設下限，如最小字體 |
+| `clamp(最小值, 理想值, 最大值)` | 理想值，但限制在範圍內 | 會流動的字體、間距 |
+
+```css
+/* 寬 80%，但最多 1200px */
+.box { width: min(80%, 1200px); }
+
+/* 隨視窗縮放，但至少 16px */
+.text { font-size: max(2vw, 16px); }
+
+/* 理想是視窗寬度的 5%，最小 2rem、最大 5rem */
+h1 { font-size: clamp(2rem, 5vw, 5rem); }
+```
+
+### 流體排版 Fluid Typography
+
+結合 `clamp()` 與 `calc()`，讓字體在兩個螢幕寬度之間平滑放大，不需要寫一堆媒體查詢。下面的例子在視窗 320px 以下固定 16px、1200px 以上固定 24px，中間等比例變化：
+
+```css
+:root {
+  --fluid-min-width: 320;
+  --fluid-max-width: 1200;
+  --fluid-min-size: 16;
+  --fluid-max-size: 24;
+
+  --fluid-font-size: clamp(
+    var(--fluid-min-size) * 1px,
+    calc(
+      var(--fluid-min-size) * 1px +
+      (var(--fluid-max-size) - var(--fluid-min-size)) *
+      (100vw - var(--fluid-min-width) * 1px) /
+      (var(--fluid-max-width) - var(--fluid-min-width))
+    ),
+    var(--fluid-max-size) * 1px
+  );
+}
+
+body {
+  font-size: var(--fluid-font-size);
+}
+```
+
+變數刻意不帶單位，方便相減、相除，最後再 `* 1px` 換成長度。因為是以 px 計算，字體不會跟著瀏覽器的字體大小設定縮放。
+
+### abs()、round()、mod()
+
+CSS Values and Units Level 4 加入的函數：
+
+| 函數 | 功能 | 範例 |
+| --- | --- | --- |
+| `abs(n)` | 絕對值 | `abs(-10px)` → `10px` |
+| `round(n, 倍數)` | 四捨五入到指定倍數 | `round(115px, 50px)` → `100px` |
+| `mod(a, b)` | 取餘數，常用於循環動畫的偏移計算 | `mod(18px, 5px)` → `3px` |
+
+這幾個函數比較新，使用前先到 MDN 查瀏覽器相容性。
+
+### 三角函數
+
+CSS 原生支援 `sin()`、`cos()`、`tan()`，搭配變數可以直接算出位置，適合做複雜的動畫路徑。
+
+```css
+/* 沿著半徑 100px 的圓排列，改變 --angle 就會繞著圓心移動 */
+.orbit-item {
+  --angle: 45deg;
+  position: absolute;   /* 父層需設定 position: relative */
+  left: calc(50% + cos(var(--angle)) * 100px);
+  top: calc(50% + sin(var(--angle)) * 100px);
 }
 ```
 
@@ -760,3 +1099,384 @@ opacity: 1;  /*不透明*/
   background: rgb(0 0 0 / 50%);   /* 只有背景半透明 */
 }
 ```
+
+## 裁切 clip-path
+
+`clip-path` 用「形狀」裁切元素，區域外的部分不會顯示，也不會接收滑鼠事件。常用於不規則形狀、圖片裁切、揭示動畫。
+
+| 需求 | 寫法 |
+| --- | --- |
+| 圓形 | `clip-path: circle(50%)` |
+| 橢圓 | `clip-path: ellipse(50% 40%)` |
+| 圓角矩形 | `clip-path: inset(0 round 16px)` |
+| 三角形 | `clip-path: polygon(50% 0, 0 100%, 100% 100%)` |
+| 斜切底部 | `clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%)` |
+| 曲線形狀（固定尺寸） | `clip-path: path('M...Z')` |
+| 曲線形狀（可縮放） | `clip-path: url(#id)`，搭配 SVG `clipPathUnits='objectBoundingBox'` |
+| 指定參考盒 | `clip-path: content-box circle(50%)` |
+| 取消裁切 | `clip-path: none`（預設值） |
+
+### clip-path 語法
+
+```css
+clip-path: <basic-shape> || <geometry-box>;
+clip-path: url(#svg-clip-id);
+clip-path: none;
+```
+
+- `<basic-shape>`：`inset()`、`circle()`、`ellipse()`、`polygon()`、`path()` 等。
+- `<geometry-box>`：決定形狀的「參考盒」，預設是 `border-box`。
+- 兩者順序不拘，也可以只寫其中一個。
+
+### 參考盒 geometry-box
+
+決定形狀的百分比與座標以哪個盒子為基準。
+
+| 值 | 基準範圍 |
+| --- | --- |
+| `border-box`（預設） | 含邊框的整個元素 |
+| `padding-box` | 不含邊框 |
+| `content-box` | 只有內容區 |
+| `margin-box` | 含外距（範圍可以超出元素本身） |
+| `fill-box` | SVG 元素的物件邊界框 |
+| `stroke-box` | SVG 元素含描邊的邊界框 |
+| `view-box` | 最近的 SVG viewport |
+
+```css
+/* 只顯示內容區 */
+.only-content { clip-path: content-box; }
+
+/* 以 padding 範圍做圓 */
+.padding-circle { clip-path: padding-box circle(50%); }
+```
+
+### inset() 矩形
+
+語法：`inset(上 右 下 左 round 圓角)`。數值代表從各邊往內縮多少，縮寫規則和 `margin` 相同。
+
+```css
+.a { clip-path: inset(10px); }                /* 四邊內縮 10px */
+.b { clip-path: inset(10px 20px 30px 40px); } /* 上 右 下 左 */
+.c { clip-path: inset(0 round 20px); }        /* 圓角矩形 */
+.d { clip-path: inset(10% 20% round 10px 40px); }
+```
+
+### circle() 圓形
+
+語法：`circle(半徑 at X Y)`，不寫 `at` 時圓心在正中央。
+
+```css
+/* 正方形元素剛好是內切圓 */
+.a { clip-path: circle(50%); }
+
+/* 指定半徑與圓心 */
+.b { clip-path: circle(40px at 30% 60%); }
+
+/* 半徑 = 圓心到最近的邊 */
+.c { clip-path: circle(closest-side); }
+
+/* 半徑 = 圓心到最遠的邊 */
+.d { clip-path: circle(farthest-side at 0 0); }
+```
+
+::: tip 百分比半徑
+`circle()` 的百分比半徑是用 √(寬² + 高²) / √2 換算的，所以長方形用 `circle(50%)` 不會剛好貼齊短邊，要貼齊請用 `closest-side`。
+:::
+
+### ellipse() 橢圓
+
+語法：`ellipse(水平半徑 垂直半徑 at X Y)`。
+
+```css
+.a { clip-path: ellipse(50% 50%); }               /* 內切橢圓 */
+.b { clip-path: ellipse(40% 25% at 50% 30%); }
+.c { clip-path: ellipse(closest-side farthest-side); }
+```
+
+### polygon() 多邊形
+
+最常用。語法是 `polygon(填充規則, x1 y1, x2 y2, ...)`，以參考盒左上角為原點，點之間用逗號分隔，最後一點會自動連回第一點；填充規則可省略。
+
+```css
+/* 三角形 */
+.triangle { clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+
+/* 菱形 */
+.diamond {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* 六邊形 */
+.hexagon {
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%,
+                     75% 95%, 25% 95%, 0 50%);
+}
+
+/* 向右箭頭 */
+.arrow {
+  clip-path: polygon(0 20%, 60% 20%, 60% 0, 100% 50%,
+                     60% 100%, 60% 80%, 0 80%);
+}
+
+/* 斜切底部（Banner 常用） */
+.slant { clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); }
+
+/* 十字 */
+.cross {
+  clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%,
+                     100% 65%, 65% 65%, 65% 100%, 35% 100%,
+                     35% 65%, 0 65%, 0 35%, 35% 35%);
+}
+
+/* 五角星 */
+.star {
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%,
+                     79% 91%, 50% 70%, 21% 91%, 32% 57%,
+                     2% 35%, 39% 35%);
+}
+```
+
+可以混用 `%`、`px`、`calc()`，做出固定斜切高度這類彈性設計：
+
+```css
+.cut-corner {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 40px),   /* 右下角固定切 40px */
+    calc(100% - 40px) 100%,
+    0 100%
+  );
+}
+```
+
+填充規則決定路徑交疊時怎麼判定「內部」：
+
+| 值 | 說明 |
+| --- | --- |
+| `nonzero`（預設） | 交疊處也算內部，會被填滿 |
+| `evenodd` | 交疊偶數次的區域視為外部，會鏤空 |
+
+```css
+/* 五芒星：nonzero 中間填滿，evenodd 中間鏤空 */
+.star-fill {
+  clip-path: polygon(nonzero,
+    50% 0, 79% 91%, 2% 35%, 98% 35%, 21% 91%);
+}
+.star-hole {
+  clip-path: polygon(evenodd,
+    50% 0, 79% 91%, 2% 35%, 98% 35%, 21% 91%);
+}
+```
+
+### path() 與 url() 曲線形狀
+
+`path()` 直接使用 SVG 路徑的 `d` 屬性，可以畫曲線，但**單位是 px，不會隨元素縮放**，適合尺寸固定的元素。
+
+```css
+.blob {
+  width: 200px;
+  height: 200px;
+  /* 引號內的路徑字串不能直接換行 */
+  clip-path: path('M100 0 C160 0 200 40 200 100 C200 160 160 200 100 200 C40 200 0 160 0 100 C0 40 40 0 100 0 Z');
+}
+
+/* 也可以指定填充規則 */
+.frame { clip-path: path(evenodd, 'M0 0 H200 V200 H0 Z M50 50 H150 V150 H50 Z'); }
+```
+
+需要會跟著縮放的曲線時，改用 `url()` 引用 SVG 的 `<clipPath>`，可以做出任意複雜的形狀。
+
+```html
+<svg width='0' height='0' style='position: absolute'>
+  <clipPath id='my-shape' clipPathUnits='objectBoundingBox'>
+    <!-- 座標是 0~1 的比例，會跟著元素大小縮放 -->
+    <path d='M0.5,0 C0.8,0 1,0.2 1,0.5 C1,0.8 0.8,1 0.5,1
+      C0.2,1 0,0.8 0,0.5 C0,0.2 0.2,0 0.5,0 Z' />
+  </clipPath>
+</svg>
+
+<img class='photo' src='photo.jpg' alt=''>
+
+<style>
+  .photo { clip-path: url(#my-shape); }
+</style>
+```
+
+::: warning 不要用 display: none 藏 SVG
+部分瀏覽器會讓 `<clipPath>` 失效，用 `width='0' height='0'` 加 `position: absolute` 比較安全。
+:::
+
+### 較新的形狀函式
+
+```css
+/* rect()：上、下從上緣量起，右、左從左緣量起 */
+.a { clip-path: rect(10px 90% 80% 10px round 12px); }
+
+/* xywh()：用 x、y、寬、高定義矩形 */
+.b { clip-path: xywh(10px 20px 50% 60% round 12px); }
+
+/* shape()：類似 path()，但支援 %、calc()、CSS 變數 */
+.c {
+  clip-path: shape(from 0 0, line to 100% 0, line to 100% 80%,
+                   curve to 0 80% with 50% 120%, close);
+}
+```
+
+這幾個函式比較新，使用前先到 [Can I use](https://caniuse.com/css-clip-path) 查支援度。
+
+### clip-path 動畫
+
+`clip-path` 可以用 `transition` 或 `@keyframes` 做動畫，前提是**前後使用同一種函式，且 `polygon()` 的點數相同**，否則會直接跳變。點數不同時，把點數少的形狀重複補點即可。
+
+```css
+/* 圓形擴散：hover 放在父層 */
+.reveal {
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 0.6s ease;
+}
+.card:hover .reveal { clip-path: circle(75% at 50% 50%); }
+
+/* 由左往右揭示 */
+.wipe {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.5s ease;
+}
+.card:hover .wipe { clip-path: inset(0 0 0 0); }
+
+/* 菱形變正方形（同樣 4 個點） */
+.morph {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transition: clip-path 0.4s;
+}
+.morph:hover {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+```
+
+跟著捲動揭示的做法見下方 [滾動驅動動畫](#滾動驅動動畫-scroll-driven-animations)。
+
+### clip-path 常見應用
+
+```css
+/* 圓形頭像 */
+.avatar {
+  width: 120px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  clip-path: circle(50%);
+}
+
+/* 斜切 Hero 區塊 */
+.hero {
+  min-height: 60vh;
+  background: #1f2937;
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - 60px), 0 100%
+  );
+}
+
+/* 帶尖角的對話框 */
+.bubble {
+  padding: 16px 20px 32px;
+  background: #3b82f6;
+  color: #fff;
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - 16px),
+    40px calc(100% - 16px), 20px 100%, 20px calc(100% - 16px),
+    0 calc(100% - 16px)
+  );
+}
+
+/* 圖片局部放大（放大鏡效果）
+   --x、--y 用 JavaScript 依滑鼠位置更新 */
+.zoom { overflow: hidden; }
+.zoom img {
+  clip-path: circle(60px at var(--x, 50%) var(--y, 50%));
+  transform: scale(1.4);
+  transform-origin: var(--x, 50%) var(--y, 50%);
+}
+```
+
+### clip-path 常見問題
+
+**`box-shadow`、`border`、`outline` 會一起被裁掉**，因為裁的是整個元素的視覺輸出。要保留陰影，可以在外層包一層並加上 `filter: drop-shadow()`，`clip-path` 留在內層：
+
+```css
+.wrapper { filter: drop-shadow(0 8px 12px rgb(0 0 0 / 30%)); }
+.wrapper .card {
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+```
+
+- **點擊區域也被裁掉**：裁掉的區域不會觸發 `hover`、`click`。做 hover 動畫時把 `:hover` 放在不受裁切的父層，否則形狀縮到 0 就再也 hover 不到。
+- **沒辦法直接畫形狀邊框**：常見做法是外層背景色當邊框，內層小一圈並套用同樣的 `clip-path`，或改用 SVG。
+- **`path()` 不會響應式**：改用百分比的 `polygon()`、`shape()`，或 SVG 的 `<clipPath>`。
+- **和 `overflow: hidden` 不同**：`overflow` 只能裁矩形（含圓角），而且會影響版面與捲動；`clip-path` 是純視覺裁切。
+- **舊版 Safari**：很舊的版本需要加上 `-webkit-clip-path`。
+
+```css
+.compat {
+  -webkit-clip-path: circle(50%);
+  clip-path: circle(50%);
+}
+```
+
+### clip-path 與 mask
+
+| 比較 | `clip-path` | `mask` |
+| --- | --- | --- |
+| 裁切方式 | 向量形狀，邊緣是硬的（只有顯示／不顯示） | 依圖片或漸層的透明度，可做半透明漸隱 |
+| 適合 | 幾何形狀、多邊形 | 漸層淡出、羽化、不規則的 PNG／SVG 形狀 |
+| 效能 | 通常較輕 | 較重 |
+| 範例 | `clip-path: circle(50%)` | `mask-image: linear-gradient(black, transparent)` |
+
+### clip-path 工具
+
+- [Clippy](https://bennettfeely.com/clippy/)：拖曳產生 `polygon()`、`circle()`、`ellipse()` 的程式碼
+- [MDN: clip-path](https://developer.mozilla.org/zh-TW/docs/Web/CSS/clip-path)：完整語法與瀏覽器相容表
+
+## 滾動驅動動畫 Scroll-driven Animations
+
+以前要做閱讀進度條或視差滾動，得用 JavaScript 監聽 `scroll` 事件，現在純 CSS 就能達成：用 `animation-timeline` 讓動畫進度跟著捲動位置走，而不是跟著時間。
+
+```css
+/* @keyframes 定義動畫的起點與終點 */
+@keyframes progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* 固定在畫面頂端的閱讀進度條 */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: orange;
+  animation: progress auto linear;
+  animation-timeline: scroll(root);   /* 須寫在 animation 後面 */
+}
+```
+
+### 捲動揭示 view()
+
+`view()` 讓動畫依「元素進入視窗」的進度播放，搭配 `clip-path` 可以做出捲到才揭開的圖片：
+
+```css
+@keyframes reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+.section-img {
+  animation: reveal linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+}
+```
+
+::: warning 瀏覽器支援
+並非所有瀏覽器都支援，正式使用前先到 MDN 查相容性。
+:::
