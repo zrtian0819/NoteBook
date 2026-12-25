@@ -50,7 +50,7 @@ const groups: Group[] = [
 	{
 		text: '後端語言',
 		chapters: [
-			['Node.js🚧', 'nodejs'],
+			['Node.js', 'nodejs'],
 			['PHP🚧', 'php'],
 			{
 				text: 'C#',
