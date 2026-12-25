@@ -1,75 +1,98 @@
 /* ============================================================
-   配色：以 gruvbox 為基底的暖色系，淺色與深色各一套
+   配色：偏藍的冷色系，淺色與深色各一套
    ============================================================ */
 :root {
 	--vp-font-family-base: 'Noto Sans TC', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 	--vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans TC', monospace;
 
-	--vp-c-bg: #fdfbf6;
-	--vp-c-bg-alt: #f6f1e5;
+	--vp-c-bg: #f8fafd;
+	--vp-c-bg-alt: #eef3fa;
 	--vp-c-bg-elv: #ffffff;
-	--vp-c-bg-soft: #f3ede0;
+	--vp-c-bg-soft: #e9eff8;
 
-	--vp-c-text-1: #3c3836;
-	--vp-c-text-2: #665c54;
-	--vp-c-text-3: #7c6f64;
+	--vp-c-text-1: #1f2a3d;
+	--vp-c-text-2: #4a5872;
+	--vp-c-text-3: #65738c;
 
-	--vp-c-divider: #e8dfc9;
-	--vp-c-border: #ddd2b8;
-	--vp-c-gutter: #f0e9d8;
+	--vp-c-divider: #dbe4f1;
+	--vp-c-border: #c8d4e6;
+	--vp-c-gutter: #e3eaf5;
 
-	--vp-c-brand-1: #af3a03;
-	--vp-c-brand-2: #d65d0e;
-	--vp-c-brand-3: #af3a03;
-	--vp-c-brand-soft: rgba(214, 93, 14, 0.12);
+	--vp-c-brand-1: #1d5fbf;
+	--vp-c-brand-2: #2f7be0;
+	--vp-c-brand-3: #1d5fbf;
+	--vp-c-brand-soft: rgba(47, 123, 224, 0.12);
 
-	--vp-button-brand-bg: #af3a03;
-	--vp-button-brand-hover-bg: #d65d0e;
-	--vp-button-brand-active-bg: #9d2f00;
+	--vp-button-brand-bg: #1d5fbf;
+	--vp-button-brand-hover-bg: #2a70d4;
+	--vp-button-brand-active-bg: #174e9e;
 	--vp-button-brand-text: #fff;
 
-	--vp-code-block-bg: #fbf1c7; /* 與 gruvbox-light-medium 的背景一致 */
 	--vp-code-font-size: 0.875em;
 	--vp-code-line-height: 1.7;
-	--vp-code-bg: rgba(175, 58, 3, 0.08);
+	--vp-code-bg: rgba(47, 123, 224, 0.1);
 	--vp-code-color: var(--vp-c-brand-1);
 
+	/* 程式碼區塊：淺色模式下也維持黑底亮字，所以區塊內的元件顏色都在這裡指定 */
+	--vp-code-block-bg: #0d1117;
+	--vp-code-block-color: #e6edf3;
+	--vp-code-block-border: #0d1117;
+	--vp-code-block-divider-color: #2a3347;
+	--vp-code-lang-color: #8b98ad;
+	--vp-code-line-number-color: #6e7a90;
+	--vp-code-line-highlight-color: rgba(124, 178, 255, 0.14);
+	--vp-code-copy-code-bg: #1c2330;
+	--vp-code-copy-code-border-color: #333d54;
+	--vp-code-copy-code-hover-bg: #283044;
+	--vp-code-copy-code-hover-border-color: #4a5672;
+	--vp-code-copy-code-active-text: #c9d4e5;
+	--vp-code-tab-bg: #0d1117;
+	--vp-code-tab-divider: #2a3347;
+	--vp-code-tab-text-color: #8b98ad;
+	--vp-code-tab-hover-text-color: #e6edf3;
+	--vp-code-tab-active-text-color: #e6edf3;
+	--vp-code-tab-active-bar-color: #7cb2ff;
+
 	--vp-home-hero-name-color: transparent;
-	--vp-home-hero-name-background: linear-gradient(120deg, #af3a03 15%, #d79921);
+	--vp-home-hero-name-background: linear-gradient(120deg, #1d5fbf 15%, #2aa7d8);
 
 	--radius: 12px;
-	--shadow-sm: 0 1px 2px rgba(60, 56, 54, 0.06), 0 4px 16px rgba(60, 56, 54, 0.06);
-	--shadow-md: 0 2px 4px rgba(60, 56, 54, 0.06), 0 12px 32px rgba(60, 56, 54, 0.1);
+	--shadow-sm: 0 1px 2px rgba(31, 42, 61, 0.06), 0 4px 16px rgba(31, 42, 61, 0.06);
+	--shadow-md: 0 2px 4px rgba(31, 42, 61, 0.06), 0 12px 32px rgba(31, 42, 61, 0.1);
 }
 
 .dark {
-	--vp-c-bg: #1d2021;
-	--vp-c-bg-alt: #181a1b;
-	--vp-c-bg-elv: #282828;
-	--vp-c-bg-soft: #282828;
+	--vp-c-bg: #161b26;
+	--vp-c-bg-alt: #121722;
+	--vp-c-bg-elv: #1e2533;
+	--vp-c-bg-soft: #1e2533;
 
-	--vp-c-text-1: #ebdbb2;
-	--vp-c-text-2: #bdae93;
-	--vp-c-text-3: #a89984;
+	--vp-c-text-1: #dbe3f0;
+	--vp-c-text-2: #a9b6cc;
+	--vp-c-text-3: #8492ab;
 
-	--vp-c-divider: #32302f;
-	--vp-c-border: #3c3836;
-	--vp-c-gutter: #141617;
+	--vp-c-divider: #283044;
+	--vp-c-border: #333d54;
+	--vp-c-gutter: #0f131c;
 
-	--vp-c-brand-1: #fabd2f;
-	--vp-c-brand-2: #fe8019;
-	--vp-c-brand-3: #d79921;
-	--vp-c-brand-soft: rgba(250, 189, 47, 0.14);
+	--vp-c-brand-1: #7cb2ff;
+	--vp-c-brand-2: #9cc5ff;
+	--vp-c-brand-3: #5a96ec;
+	--vp-c-brand-soft: rgba(124, 178, 255, 0.15);
 
-	--vp-button-brand-bg: #fabd2f;
-	--vp-button-brand-hover-bg: #fe8019;
-	--vp-button-brand-active-bg: #d79921;
-	--vp-button-brand-text: #1d2021;
+	--vp-button-brand-bg: #7cb2ff;
+	--vp-button-brand-hover-bg: #9cc5ff;
+	--vp-button-brand-active-bg: #5a96ec;
+	--vp-button-brand-text: #0f1626;
 
-	--vp-code-block-bg: #282828; /* 與 gruvbox-dark-medium 的背景一致 */
-	--vp-code-bg: rgba(250, 189, 47, 0.12);
+	--vp-code-bg: rgba(124, 178, 255, 0.13);
 
-	--vp-home-hero-name-background: linear-gradient(120deg, #fabd2f 15%, #fe8019);
+	/* 比頁面背景更黑，再加一圈邊框做出區隔 */
+	--vp-code-block-bg: #0a0d13;
+	--vp-code-block-border: #2a3347;
+	--vp-code-tab-bg: #0a0d13;
+
+	--vp-home-hero-name-background: linear-gradient(120deg, #7cb2ff 15%, #5fd4e8);
 
 	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
 	--shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
@@ -151,7 +174,7 @@
 }
 
 .vp-doc div[class*='language-'] {
-	border: 1px solid var(--vp-c-divider);
+	border: 1px solid var(--vp-code-block-border);
 	margin: 1.25rem 0;
 }
 
@@ -166,7 +189,7 @@
 	font-family: var(--vp-font-family-mono);
 	font-size: 0.75rem;
 	letter-spacing: 0.04em;
-	color: var(--vp-c-text-3);
+	color: var(--vp-code-lang-color);
 }
 
 .vp-doc .custom-block {
@@ -243,7 +266,8 @@
 	font-weight: 700;
 }
 
-.VPHero .tagline {
+.VPHome .VPHero .tagline {
+	font-size: 0.95rem;
 	line-height: 1.8;
 	letter-spacing: 0.03em;
 }
@@ -271,7 +295,8 @@
 	font-weight: 700;
 }
 
-.VPFeature .details {
+.VPHome .VPFeature .details {
+	font-size: 0.8125rem;
 	line-height: 1.75;
 }
 

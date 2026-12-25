@@ -1,8 +1,8 @@
 import { defineConfig } from 'vitepress'
 import mark from 'markdown-it-mark'
-import { gruvboxDark, gruvboxLight } from './theme/gruvbox'
 
 // 側邊欄群組：群組與章節的順序即側邊欄順序；🚧 代表施工中
+// 每個群組都可收合，collapsed: true 表示預設收合（目前閱讀中的群組會自動展開）
 // 章節格式為 [顯示名稱, 檔名（docs 底下，不含 .md）]
 const groups: { text: string; chapters: [string, string][] }[] = [
 	{
@@ -57,7 +57,7 @@ export default defineConfig({
 	cleanUrls: true,
 
 	head: [
-		['link', { rel: 'icon', href: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📙</text></svg>' }],
+		['link', { rel: 'icon', href: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📘</text></svg>' }],
 		['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
 		['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
 		[
@@ -70,8 +70,8 @@ export default defineConfig({
 	],
 
 	markdown: {
-		// 程式碼高亮：gruvbox（淺色／深色各一套，定義在 theme/gruvbox.ts）
-		theme: { light: gruvboxLight as any, dark: gruvboxDark as any },
+		// 程式碼高亮：淺色／深色模式都用同一套黑底主題
+		theme: { light: 'github-dark', dark: 'github-dark' },
 		// 避免 index.html、README.md 之類的文字被自動誤判成連結
 		linkify: false,
 		container: { tipLabel: '提示' },
@@ -86,10 +86,12 @@ export default defineConfig({
 			// 觀念類的文章放在最前面；之後新增的頁面（CORS、快取、Cookie 與 Session...）加進 items 即可
 			{
 				text: 'Web 基礎',
+				collapsed: true,
 				items: [{ text: '網路、HTTP 與瀏覽器', link: '/web-basics/internet-http-browser' }],
 			},
 			...groups.map((group) => ({
 				text: group.text,
+				collapsed: true,
 				items: group.chapters.map(([text, slug]) => ({ text, link: `/${slug}` })),
 			})),
 		],

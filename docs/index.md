@@ -8,10 +8,7 @@ hero:
   actions:
     - theme: brand
       text: 開始閱讀
-      link: /html
-    - theme: alt
-      text: JavaScript
-      link: /javascript
+      link: /web-basics/internet-http-browser
 
 features:
   - icon: 🦴
