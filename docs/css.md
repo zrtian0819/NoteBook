@@ -360,6 +360,8 @@ color: oklch(60% 0.15 250);    /* 亮度、彩度、色相 */
 }
 ```
 
+`*` 會套用到所有元素，這類全域規則只放必要的基本設定就好。
+
 ### padding 與 margin 的簡寫
 
 兩者的簡寫規則相同，圓角 `border-radius` 也是這個規則：
@@ -618,8 +620,32 @@ Grid 是「二維」排版，同時控制橫向與直向，適合整個頁面的
 
 要讓網頁在手機、平板、電腦都好看，需要兩個東西：
 
-1. HTML 的 `<meta name='viewport'>`，寫法見 [HTML 的基礎架構](/html)。
+1. HTML 的 `<meta name='viewport'>`，讓版面寬度跟著裝置走。
 2. CSS 的 **媒體查詢**（media query），依螢幕寬度套用不同樣式。
+
+版面通常也會搭配 [box-sizing: border-box](#box-sizing)，寬度比較好掌握。
+
+### viewport 設定
+
+要做響應式網頁，必須在 `<head>` 內加上這一行（完整結構見 [HTML 的基礎架構](/html)）：
+
+```html
+<meta name='viewport'
+      content='width=device-width, initial-scale=1.0'>
+```
+
+| 設定 | 說明 |
+| --- | --- |
+| `width=device-width` | 版面寬度等於裝置的寬度 |
+| `initial-scale=1.0` | 初始縮放比例為 1 |
+| `minimum-scale` / `maximum-scale` | 可縮放的最小／最大比例 |
+| `user-scalable=no` | 禁止使用者手動縮放 |
+
+::: warning 不要禁止縮放
+`user-scalable=no`、`maximum-scale=1.0` 會讓需要放大閱讀的使用者無法縮放，不符合無障礙準則，iOS Safari 也會忽略 `user-scalable=no`。一般只寫上面那一行就好。
+:::
+
+### 媒體查詢 @media
 
 ```css
 /* 行動優先：預設寫手機版樣式，螢幕變寬時再追加 */
@@ -635,7 +661,45 @@ Grid 是「二維」排版，同時控制橫向與直向，適合整個頁面的
 }
 ```
 
-常見的斷點（breakpoint）：
+`max-width` 則是螢幕「不超過」某寬度時套用，用在先寫電腦版、再往下縮的寫法：
+
+```css
+/* 768px 以下套用 */
+@media (max-width: 768px) {
+  .title { font-size: 1.5rem; }
+}
+
+/* 375px 以下套用 */
+@media (max-width: 375px) {
+  .title { font-size: 1.25rem; }
+}
+```
+
+::: tip 順序很重要
+媒體查詢不會增加[權重](#優先順序-權重)，同樣的選擇器由寫在後面的勝出。所以 `max-width` 要由大寫到小，`min-width` 要由小寫到大。
+:::
+
+### 寬度區間
+
+用 `and` 串接兩個條件，只在某個寬度區間套用：
+
+```css
+body {
+  background: lightblue;
+}
+
+/* 只有寬度在 768px ~ 992px 之間變成粉紅色 */
+@media screen and (min-width: 768px) and (max-width: 992px) {
+  body { background: pink; }
+}
+
+/* 新的範圍寫法，意思相同（較舊的瀏覽器不支援） */
+@media screen and (768px <= width <= 992px) {
+  body { background: pink; }
+}
+```
+
+### 常見的斷點 breakpoint
 
 | 裝置 | 寬度參考 |
 | --- | --- |
@@ -644,10 +708,39 @@ Grid 是「二維」排版，同時控制橫向與直向，適合整個頁面的
 | 小型桌機 | 992px 以上 |
 | 大型桌機 | 1200px 以上 |
 
-::: tip 其他常用的條件
-- `max-width`：螢幕「不超過」某寬度時套用（先寫電腦版、再往下縮的寫法）。
-- `prefers-color-scheme: dark`：使用者系統設為深色模式時套用。
-:::
+除了寬度，也可以用 `prefers-color-scheme: dark` 判斷使用者系統是否為深色模式。
+
+### 避免水平捲軸
+
+網頁是由上往下捲動的，**整個頁面不應該出現水平（X 軸）捲軸**，切版時要特別檢查。寬度用上限取代固定值，圖片也不要超出父層：
+
+```css
+.container {
+  max-width: 1200px;   /* 最寬 1200px，畫面較窄時跟著縮小 */
+  margin: 0 auto;      /* 上下外距 0，左右 auto 讓區塊置中 */
+}
+
+img {
+  max-width: 100%;     /* 不超出父層寬度 */
+  height: auto;        /* 維持原比例 */
+}
+```
+
+寬表格、程式碼這類本來就很寬的內容，讓它在自己的容器裡捲動（`overflow-x: auto`）。
+
+### 依寬度切換圖片 picture
+
+`<picture>` 可以在不同的頁面寬度載入不同圖片。瀏覽器由上往下找第一個符合的 `<source>`，所以條件大的要寫在前面；都不符合就用 `<img>`（不能省略）。
+
+```html
+<picture>
+  <source media='(min-width: 992px)'
+          srcset='/assets/images/dr_fate.jpg'>
+  <source media='(min-width: 465px)'
+          srcset='/assets/images/deadpool.jpg'>
+  <img src='/assets/images/dr_strange.jpg' alt='圖片說明'>
+</picture>
+```
 
 ### 容器查詢 @container
 
