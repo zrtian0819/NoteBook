@@ -51,4 +51,8 @@ features:
     title: C#
     details: 語法基礎、物件導向、LINQ、非同步、依賴注入、ABP Framework。
     link: /csharp/basics
+  - icon: 🧬
+    title: 設計模式
+    details: SOLID 原則、創建型、結構型、行為型模式與 C# 範例。
+    link: /design-patterns/overview
 ---

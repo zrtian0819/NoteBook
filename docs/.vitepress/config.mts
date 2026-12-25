@@ -20,6 +20,16 @@ const groups: Group[] = [
 		chapters: [
 			['Restful API', 'restful-api'],
 			['TypeScript', 'typescript'],
+			{
+				text: '設計模式',
+				chapters: [
+					['概覽與 SOLID', 'design-patterns/overview'],
+					['創建型模式', 'design-patterns/creational'],
+					['結構型模式', 'design-patterns/structural'],
+					['行為型模式', 'design-patterns/behavioral'],
+				],
+			},
+			['AI 時代思維', 'concepts/ai-thinking'],
 		],
 	},
 	{
@@ -110,7 +120,12 @@ export default defineConfig({
 			{
 				text: 'Web 基礎',
 				collapsed: true,
-				items: [{ text: '網路、HTTP 與瀏覽器', link: '/web-basics/internet-http-browser' }],
+				items: [
+					{ text: '網路、HTTP 與瀏覽器', link: '/web-basics/internet-http-browser' },
+					{ text: 'DNS', link: '/web-basics/dns' },
+					{ text: 'SSL / TLS', link: '/web-basics/ssl-tls' },
+					{ text: 'MFA 多因子驗證', link: '/web-basics/mfa' },
+				],
 			},
 			...groups.map(toSidebarItem),
 		],
