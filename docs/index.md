@@ -47,4 +47,8 @@ features:
     title: Node.js
     details: 動態與靜態網頁、Module Wrapper、ES 模組與 CommonJS。
     link: /nodejs
+  - icon: 🐐
+    title: C#
+    details: 語法基礎、物件導向、LINQ、非同步、依賴注入、ABP Framework。
+    link: /csharp/basics
 ---

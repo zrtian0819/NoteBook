@@ -1,10 +1,12 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type DefaultTheme } from 'vitepress'
 import mark from 'markdown-it-mark'
 
 // 側邊欄群組：群組與章節的順序即側邊欄順序；🚧 代表施工中
 // 每個群組都可收合，collapsed: true 表示預設收合（目前閱讀中的群組會自動展開）
-// 章節格式為 [顯示名稱, 檔名（docs 底下，不含 .md）]
-const groups: { text: string; chapters: [string, string][] }[] = [
+// 章節格式為 [顯示名稱, 檔名（docs 底下，不含 .md）]；章節內也可以再放一個群組當子主題
+type Group = { text: string; chapters: ([string, string] | Group)[] }
+
+const groups: Group[] = [
 	{
 		text: '前端基礎語言',
 		chapters: [
@@ -40,6 +42,19 @@ const groups: { text: string; chapters: [string, string][] }[] = [
 		chapters: [
 			['Node.js🚧', 'nodejs'],
 			['PHP🚧', 'php'],
+			{
+				text: 'C#',
+				chapters: [
+					['基礎概念', 'csharp/basics'],
+					['語法基礎', 'csharp/syntax'],
+					['物件導向', 'csharp/oop'],
+					['集合、委派與 LINQ', 'csharp/linq'],
+					['非同步與進階語法', 'csharp/advanced'],
+					['依賴注入與即時通訊', 'csharp/di-realtime'],
+					['ABP Framework', 'csharp/abp'],
+					['開發設定與工具', 'csharp/tools'],
+				],
+			},
 		],
 	},
 	{
@@ -47,6 +62,14 @@ const groups: { text: string; chapters: [string, string][] }[] = [
 		chapters: [['SQL', 'sql']],
 	},
 ]
+
+function toSidebarItem(entry: [string, string] | Group): DefaultTheme.SidebarItem {
+	if (Array.isArray(entry)) {
+		const [text, slug] = entry
+		return { text, link: `/${slug}` }
+	}
+	return { text: entry.text, collapsed: true, items: entry.chapters.map(toSidebarItem) }
+}
 
 export default defineConfig({
 	lang: 'zh-TW',
@@ -89,11 +112,7 @@ export default defineConfig({
 				collapsed: true,
 				items: [{ text: '網路、HTTP 與瀏覽器', link: '/web-basics/internet-http-browser' }],
 			},
-			...groups.map((group) => ({
-				text: group.text,
-				collapsed: true,
-				items: group.chapters.map(([text, slug]) => ({ text, link: `/${slug}` })),
-			})),
+			...groups.map(toSidebarItem),
 		],
 		outline: { level: [2, 3], label: '本頁目錄' },
 		docFooter: { prev: '上一篇', next: '下一篇' },

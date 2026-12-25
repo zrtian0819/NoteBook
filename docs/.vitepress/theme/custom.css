@@ -216,26 +216,31 @@
 	color: var(--vp-c-text-3);
 }
 
-.VPSidebarItem.level-1 > .item {
+.VPSidebarItem.level-1 > .item,
+.VPSidebarItem.level-2 > .item {
 	border-radius: 8px;
 	padding: 0 10px;
 	transition: background-color 0.2s;
 }
 
-.VPSidebarItem.level-1 > .item .text {
+.VPSidebarItem.level-1 > .item .text,
+.VPSidebarItem.level-2 > .item .text {
 	font-size: 0.93rem;
 	line-height: 2.2;
 }
 
-.VPSidebarItem.level-1 > .item:hover {
+.VPSidebarItem.level-1 > .item:hover,
+.VPSidebarItem.level-2 > .item:hover {
 	background-color: var(--vp-c-bg-soft);
 }
 
-.VPSidebarItem.level-1.is-active > .item {
+.VPSidebarItem.level-1.is-active > .item,
+.VPSidebarItem.level-2.is-active > .item {
 	background-color: var(--vp-c-brand-soft);
 }
 
-.VPSidebarItem.level-1.is-active > .item .text {
+.VPSidebarItem.level-1.is-active > .item .text,
+.VPSidebarItem.level-2.is-active > .item .text {
 	font-weight: 600;
 }
 
@@ -302,7 +307,8 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.VPFeature,
-	.VPSidebarItem.level-1 > .item {
+	.VPSidebarItem.level-1 > .item,
+.VPSidebarItem.level-2 > .item {
 		transition: none;
 	}
 	.VPFeature:hover {
