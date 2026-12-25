@@ -45,7 +45,7 @@ features:
     link: /php
   - icon: 🟢
     title: Node.js
-    details: 動態與靜態網頁、Module Wrapper、ES 模組與 CommonJS。
+    details: 模組系統、檔案處理、Express、Middleware、CORS、JWT、WebSocket。
     link: /nodejs
   - icon: 🐐
     title: C#
