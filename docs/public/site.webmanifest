@@ -1,0 +1,30 @@
+{
+  "name": "Ren-Tian Note",
+  "short_name": "Ren-Tian Note",
+  "description": "網頁程式語言筆記",
+  "start_url": "/NoteBook/",
+  "scope": "/NoteBook/",
+  "display": "standalone",
+  "background_color": "#f8fafd",
+  "theme_color": "#1d5fbf",
+  "icons": [
+    {
+      "src": "/NoteBook/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/NoteBook/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/NoteBook/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
