@@ -90,7 +90,13 @@ export default defineConfig({
 	cleanUrls: true,
 
 	head: [
-		['link', { rel: 'icon', href: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📘</text></svg>' }],
+		['link', { rel: 'icon', href: '/NoteBook/favicon.ico', sizes: '48x48' }],
+		['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/NoteBook/favicon-32x32.png' }],
+		['link', { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/NoteBook/favicon-16x16.png' }],
+		['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/NoteBook/apple-touch-icon.png' }],
+		['link', { rel: 'manifest', href: '/NoteBook/site.webmanifest' }],
+		['meta', { name: 'theme-color', content: '#1d5fbf' }],
+		['meta', { name: 'apple-mobile-web-app-title', content: 'Ren-Tian Note' }],
 		['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
 		['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
 		[
@@ -113,6 +119,7 @@ export default defineConfig({
 	},
 
 	themeConfig: {
+		logo: '/logo.png',
 		// 外部連結後面加上 ↗ 小圖示，一眼看得出會跳到別的網站
 		externalLinkIcon: true,
 		sidebar: [
